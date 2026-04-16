@@ -1,0 +1,33 @@
+
+- name: Deploy project2 using Docker Compose
+  hosts: local
+  become: yes
+
+  vars:
+    project_name: project2
+    project_path: /project
+
+  tasks:
+
+    - name: Pull latest code
+      git:
+        repo: https://github.com/Anvith3068/my-app-pipeline-2.git
+        dest: "{{ project_path }}"
+        version: main
+        force: yes
+
+    - name: Stop only this project containers
+      command: docker compose -p {{ project_name }} down
+      args:
+        chdir: "{{ project_path }}"
+      ignore_errors: yes
+
+    - name: Build fresh images
+      command: docker compose -p {{ project_name }} build --no-cache
+      args:
+        chdir: "{{ project_path }}"
+
+    - name: Start containers
+      command: docker compose -p {{ project_name }} up -d
+      args:
+        chdir: "{{ project_path }}"

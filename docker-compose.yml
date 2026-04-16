@@ -1,17 +1,18 @@
-version: '3'
+
 
 services:
 
   app:
     build: ./app
     ports:
-      - "5000:5000"
+      - "5001:5000"
 
   nginx:
     image: nginx:latest
     ports:
-      - "8080:80"
+      - "8083:80"
     volumes:
-      - /home/anvith/docker-jenkins-project/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - /home/anvith/docker-jenkins-ansible-project/nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - app
+             
